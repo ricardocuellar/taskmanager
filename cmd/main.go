@@ -22,4 +22,20 @@ func main() {
 
 		fmt.Printf("%s %d. %s\n", status, task.ID, task.Title)
 	}
+
+	fmt.Println("Completar tarea:")
+	store.Complete(1)
+	store.Complete(0)
+
+	store.Delete(3)
+
+	for _, task := range store.List() {
+		status := "[ ]"
+		if task.Done {
+			status = "[x]"
+		}
+
+		fmt.Printf("%s %d. %s\n", status, task.ID, task.Title)
+	}
+
 }
